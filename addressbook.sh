@@ -1,50 +1,43 @@
 #!/bin/bash
 
-FILE="addressbook.txt"
+file="addressbook.txt"
 
 while true
 do
-    echo
-    echo "1. Create Address Book"
-    echo "2. View Address Book"
-    echo "3. Insert Contact"
-    echo "4. Delete Contact"
+    echo "----- ADDRESS BOOK -----"
+    echo "1. Create"
+    echo "2. View"
+    echo "3. Insert"
+    echo "4. Delete"
     echo "5. Exit"
-    read -p "Enter choice: " ch
+
+    read -p "Enter your choice: " ch
 
     case $ch in
         1)
-            : > "$FILE"
-            echo "Address book created."
+            > "$file"
+            echo "Address Book Created!"
             ;;
         2)
-            if [ -f "$FILE" ]; then
-                cat "$FILE"
-            else
-                echo "Address book does not exist."
-            fi
+            cat "$file"
             ;;
         3)
-            read -p "Enter name: " name
-            read -p "Enter phone: " phone
-            echo "$name:$phone" >> "$FILE"
-            echo "Contact inserted."
+            read -p "Enter Name: " name
+            read -p "Enter Phone: " phone
+            echo "$name $phone" >> "$file"
+            echo "Record Inserted!"
             ;;
         4)
-            read -p "Enter name to delete: " name
-            if [ -f "$FILE" ]; then
-                awk -F: -v n="$name" '$1 != n' "$FILE" > temp.txt
-                mv temp.txt "$FILE"
-                echo "Contact deleted, if it existed."
-            else
-                echo "Address book does not exist."
-            fi
+            read -p "Enter Name to Delete: " name
+            grep -v "^$name " "$file" > temp
+            mv temp "$file"
+            echo "Record Deleted!"
             ;;
         5)
-            exit 0
+            exit
             ;;
         *)
-            echo "Invalid choice."
+            echo "Invalid Choice!"
             ;;
     esac
 done
